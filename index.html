@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookshop System Official Book Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Nunito:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=6">
+    <style>
+        /* ... existing cursor styles ... */
+        /* Custom Cursor Styles */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--lilac-light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease, width 0.3s, height 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor::after {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--lilac-light);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor.hovered {
+            transform: translate(-50%, -50%) scale(1.5);
+            background: rgba(181, 168, 209, 0.2);
+            border-color: transparent;
+        }
+
+        /* Hide default cursor on desktop if desired, but risky for UX. Keeping both for now or just custom follower. */
+        @media (match-any-hover: none) {
+            .cursor {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <!-- NAVIGATION -->
+    <header id="main-header">
+        <div class="container nav-container">
+            <!-- Logo -->
+            <a href="index.html" class="logo">Bookshop System <span>🌙</span></a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="shop.html">Shop Books</a></li>
+                </ul>
+            </nav>
+
+            <!-- Utility + Mobile Toggle -->
+            <div class="nav-actions">
+                <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <!-- Text Column -->
+            <div class="hero-text">
+                <p style="color:var(--lilac-deep); letter-spacing: 2px; text-transform:uppercase; margin-bottom:10px;
+                    font-family:var(--font-body); font-weight:700; font-size:0.8rem;">
+                    BOOK STORE PROTOTYPE
+                </p>
+                <h1>Welcome to Bookshop System 🌙</h1>
+                <p class="hero-subtitle">Portfolio project · Not an official store</p>
+
+                <div class="hero-buttons">
+                    <a href="shop.html" class="btn btn-primary">Shop the Books</a>
+                    <!-- Pre-Order Removed -->
+                </div>
+
+
+            </div>
+
+            <!-- Image Column -->
+            <div class="hero-image">
+                <img src="assets/images/profile.png" alt="Bookshop System" class="img-fluid"
+                    onerror="this.src='https://via.placeholder.com/600x800/2A2438/7A6C9D?text=Bookshop%20System'">
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK PREVIEW -->
+    <section class="container" style="padding: 100px 20px;">
+        <h2 class="section-title">Latest Release</h2>
+        <div class="product-grid">
+            <!-- Paperback Preview -->
+            <div class="product-card">
+                <div class="card-image">
+                    <img src="assets/images/1.png" alt="Paperback Set"
+                        onerror="this.src='https://via.placeholder.com/400x600/2A2438/7A6C9D?text=Paperback+Set'">
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">
+                        <span class="badge-preorder">PRE-ORDER</span>
+                        <span class="shop-price">₱2,200</span>
+                    </div>
+                    <h3>The Aetherium Chronicles (Hardcover)</h3>
+                    <p style="color:#7A7A7A; font-size:0.9rem; margin-bottom:10px;">Includes: Volume 1</p>
+                    <p style="margin-bottom:20px; font-size:0.9rem;">Status: <span class="text-status-open">Pre-Order
+                            Open</span></p>
+                    <a href="product.html?id=aetherium-chronicles-hc" class="btn-shop-action">View Details</a>
+                </div>
+            </div>
+
+            <!-- Hardbound Preview -->
+            <div class="product-card">
+                <div class="card-image">
+                    <img src="assets/images/3.png" alt="Hardbound Set"
+                        onerror="this.src='https://via.placeholder.com/400x600/2A2438/E26D6D?text=Hardbound+Set'">
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">
+                        <span class="badge-preorder">PRE-ORDER</span>
+                        <span class="shop-price">₱2,200</span>
+                    </div>
+                    <h3>The Shadowed Starlight (Hardcover)</h3>
+                    <p style="color:#7A7A7A; font-size:0.9rem; margin-bottom:10px;">Includes: Volume 1</p>
+                    <p style="margin-bottom:20px; font-size:0.9rem;">Status: <span class="text-status-open">Pre-Order
+                            Open</span></p>
+                    <a href="product.html?id=shadowed-starlight-hc" class="btn-shop-action">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER OVERHAUL -->
+    <div class="footer-separator"></div>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Identity -->
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="font-size: 1.8rem; margin-bottom: 15px;">Bookshop System
+                        <span>🌙</span></a>
+                    <p style="font-style: italic; font-family: var(--font-heading);">"Stories written with love, chaos,
+                        and a little heartbreak."</p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop Books</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Connect -->
+                <div class="footer-col">
+                    <h4>Stay Magical</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com" class="social-icon" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com" class="social-icon" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com" class="social-icon" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-bar">
+                <p>&copy; 2025 Bookshop System. All rights reserved.</p>
+
+                <p style="margin-top:5px; font-size: 0.8rem; opacity: 0.7;">This website is a personal portfolio project
+                    and is not an official store.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Cursor Element -->
+    <div class="cursor"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/stock-manager.js"></script>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu">
+        <!-- Falling Stars Elements -->
+        <div class="star" style="left:10%; animation-duration:3s;"></div>
+        <div class="star" style="left:30%; animation-duration:5s;"></div>
+        <div class="star" style="left:70%; animation-duration:4s;"></div>
+        <div class="star" style="left:90%; animation-duration:6s;"></div>
+
+        <nav class="mobile-nav-links">
+            <a href="index.html" onclick="toggleMobileMenu()">Home</a>
+            <a href="shop.html" onclick="toggleMobileMenu()">Shop Books</a>
+            <a href="#" onclick="toggleMobileMenu()">FAQs</a>
+        </nav>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.querySelector('.cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .product-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+    </script>
+</body>
+
+</html>
